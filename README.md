@@ -109,7 +109,7 @@ Export to Excel
 
 🛠️ Installation & Setup
 1️⃣ Clone the Repository
-git clone https://github.com/Itsabhinav1907/FaceRecognitionAttendance.git
+git clone https://github.com/Itsabhinav1907/Face-Recognition-Attendance-System
 cd FaceRecognitionAttendance
 
 2️⃣ Create Virtual Environment
