@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Recognition Attendance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+        h2 {
+            text-align: center;
+        }
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 85%;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        button {
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Face Recognition Attendance Dashboard</h2>
+
+<form method="POST">
+    <label><b>Select Date:</b></label>
+    <input type="date" name="date" value="{{ selected_date }}">
+    <button type="submit">Filter</button>
+
+    <a href="/"><button type="button">Reset</button></a>
+
+    <a href="/export{% if selected_date %}?date={{ selected_date }}{% endif %}">
+        <button type="button">Export to Excel</button>
+    </a>
+</form>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Confidence (%)</th>
+    </tr>
+
+    {% for row in records %}
+    <tr>
+        <td>{{ row.name }}</td>
+        <td>{{ row.date }}</td>
+        <td>{{ row.time }}</td>
+        <td>{{ "%.2f"|format(row.confidence) }}</td>
+    </tr>
+    {% endfor %}
+
+    {% if records|length == 0 %}
+    <tr>
+        <td colspan="4">No records found</td>
+    </tr>
+    {% endif %}
+</table>
+
+</body>
+</html>
