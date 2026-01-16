@@ -1,28 +1,29 @@
-🎯 Face Recognition Attendance System (AI + Flask + MySQL)
+Face Recognition Attendance System (AI + Flask + MySQL)
 
 An advanced AI-powered Face Recognition Attendance System that automatically marks attendance using real-time face recognition, stores records in MySQL, and provides a Flask-based web dashboard with date-wise filtering and Excel export.
 
 This project demonstrates an end-to-end AIML system combining Computer Vision, Deep Learning, Database, and Web Development.
 
-🚀 Features
+Features
 
-📸 Real-time face recognition using webcam
+Real-time face recognition using webcam
 
-🧠 CNN-based face embeddings (DeepFace – VGG-Face)
+CNN-based face embeddings (DeepFace – VGG-Face)
 
-📊 Confidence score (%) for each recognition
+Confidence score (%) for recognition
 
-🗄️ Attendance stored in MySQL database
+Attendance stored in MySQL database
 
-🌐 Flask web dashboard
+Flask web dashboard
 
-📅 Date-wise attendance filter
+Date-wise attendance filter
 
-📥 Export attendance to Excel (.xlsx)
+Export attendance to Excel (.xlsx)
 
-🚫 Duplicate attendance prevention (per day)
+Duplicate attendance prevention (per day)
 
-🧠 Technology Stack
+Technology Stack
+
 AI / ML
 
 Python
@@ -47,15 +48,7 @@ HTML
 
 CSS
 
-Tools
-
-VS Code
-
-GitHub
-
-Virtual Environment (venv)
-
-🏗️ Project Architecture
+Project Structure
 FaceRecognitionAttendance/
 │
 ├── dataset/                # Registered face images
@@ -71,55 +64,36 @@ FaceRecognitionAttendance/
 ├── README.md
 └── requirements.txt
 
-⚙️ How the System Works
+How the System Works
 
 Face Registration
-
-Capture multiple face images per person
-
-Store images in dataset folder
+Captures multiple face images per person using webcam.
 
 Face Encoding
-
-CNN extracts facial features
-
-Converts faces into numerical embeddings
+CNN extracts facial features and converts faces into numerical embeddings.
 
 Face Recognition
-
-Live webcam feed
-
-Face embeddings compared using cosine similarity
-
-Confidence score calculated
+Live webcam feed compares face embeddings using cosine similarity and calculates confidence.
 
 Attendance Marking
-
-Attendance stored in MySQL
-
-Duplicate entries avoided per day
+Attendance is stored in MySQL with duplicate prevention for the same day.
 
 Web Dashboard
+Attendance is displayed in a Flask web interface with date filter and Excel export.
 
-View attendance in browser
-
-Filter by date
-
-Export to Excel
-
-🛠️ Installation & Setup
-1️⃣ Clone the Repository
-git clone https://github.com/Itsabhinav1907/Face-Recognition-Attendance-System
+Installation & Setup
+Clone Repository
+git clone https://github.com/Itsabhinav1907/FaceRecognitionAttendance.git
 cd FaceRecognitionAttendance
 
-2️⃣ Create Virtual Environment
+Create Virtual Environment
 python -m venv venv
 venv\Scripts\activate
 
-3️⃣ Install Dependencies
+Install Dependencies
 pip install -r requirements.txt
 
-4️⃣ Create MySQL Database
+Create MySQL Database
 CREATE DATABASE face_attendance;
 USE face_attendance;
 
@@ -131,13 +105,13 @@ CREATE TABLE attendance (
     confidence FLOAT
 );
 
-5️⃣ Configure Database
+Configure Database
 
-Update db.py:
+Edit db.py and update your MySQL password:
 
 password="YOUR_MYSQL_PASSWORD"
 
-▶️ How to Run
+How to Run
 Step 1: Register Faces
 python face_registration.py
 
@@ -155,25 +129,25 @@ Open browser:
 
 http://127.0.0.1:5000
 
-📊 Output
+Output
 
-Live face recognition with confidence %
+Live face recognition with confidence percentage
 
 Attendance stored in MySQL
 
 Web dashboard with date filter
 
-Excel export with proper date & time formatting
+Excel export with correct date and time formatting
 
-🎓 Use Cases
+Use Cases
 
 College / school attendance
 
 Office attendance system
 
-AI-based identity verification (academic)
+AI-based identity verification (academic use)
 
-🚧 Limitations
+Limitations
 
 Requires camera access
 
@@ -181,7 +155,7 @@ Best performance with frontal faces
 
 Not optimized for very large crowds
 
-🔮 Future Enhancements
+Future Enhancements
 
 Admin login system
 
@@ -193,15 +167,10 @@ Mobile-friendly UI
 
 Masked face recognition
 
-👨‍🎓 Author
+Author
 
 Abhinav Singh
 BTech CSE (AI & ML)
 Christ University
 
-🔗 GitHub: https://github.com/Itsabhinav1907
-
-⭐ Support
-
-If you like this project, give it a ⭐ on GitHub.
-Feel free to fork, improve, or use it for academic purposes.
+GitHub: https://github.com/Itsabhinav1907
